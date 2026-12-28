@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'">
+  <meta name="referrer" content="no-referrer">
+  <title>Red-team audit sandbox</title>
+  <link rel="icon" href="engraving.svg">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="saas.css">
+  <script src="rules.js" defer></script>
+  <script src="engine.js" defer></script>
+  <script src="broadsheet.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.6A9.1 9.1 0 0 1 9.4 3.3a9.1 9.1 0 1 0 11.3 11.3Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2.5h9l5 5v14H5zM14 3v5h5M8.5 12h7m-7 4h5"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M3 3v17h18M7 16v-4m5 4V6m5 10V9"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5c2.5 1.5 5.2 2.5 8 3.3v5.5c0 4.1-2.7 7.5-8 10.2-5.3-2.7-8-6.1-8-10.2V5.8C6.8 5 9.5 4 12 2.5Z"/><path d="m8.6 11.6 2.3 2.3 4.8-5"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M12 5H4v15h15v-8M9 15l1-4L19 2l3 3-9 9zM17 4l3 3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <a class="skip" href="#documents">Skip to documents</a>
+  <div class="page">
+    <header class="masthead" id="desk">
+      <a class="brand" href="#desk">
+        <svg class="quill" viewBox="0 0 52 50" fill="currentColor" aria-hidden="true">
+          <path d="M4 46C17 27 27 15 43 6 34 9 21 21 14 30 13 22 18 15 25 11l-2 6 4-7C35 5 43 4 51 2c-3 6-5 11-10 16l-7 1 5 1-5 5-10 2h7C26 32 18 32 14 35L6 47Z"/>
+          <path d="M1 47h42M8 44h18m3 0h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name"></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#desk" aria-current="page">Audit desk</a>
+        <button id="method" aria-haspopup="dialog">How it works</button>
+        <a href="#pricing">Review tiers</a>
+      </nav>
+      <button id="theme" aria-label="Switch to dark mode">
+        <svg class="icon" aria-hidden="true"><use href="#moon"/></svg>
+        <span>Dark mode</span>
+      </button>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="headline">
+        <div>
+          <p class="eyebrow live">Live sandbox</p>
+          <h1 id="headline">Test drive a <em>red-team</em> audit.</h1>
+          <p class="deck"></p>
+        </div>
+        <img class="engraving" src="engraving.svg" width="464" height="228" alt="">
+      </section>
+      <section class="sandbox" aria-label="Live red-team document audit">
+        <div class="toolbar">
+          <div id="documents" role="group" aria-label="Choose a document" tabindex="-1">
+            <button data-sample="contract" aria-pressed="true">
+              <svg class="icon" aria-hidden="true"><use href="#file"/></svg>Contract
+            </button>
+            <button data-sample="memo" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#chart"/></svg>Financial memo
+            </button>
+            <button data-sample="policy" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Security policy
+            </button>
+            <button data-sample="paste" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#pen"/></svg>Paste your own
+            </button>
+          </div>
+          <button class="primary" id="run" aria-keyshortcuts="Control+Enter Meta+Enter" title="Run audit (Ctrl or Command + Enter)">
+            <span>Run audit</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+        <noscript>This offline audit needs JavaScript enabled in your browser.</noscript>
+        <div class="workspace">
+          <section class="paper" aria-labelledby="source-title">
+            <div class="paper-top">
+              <span class="eyebrow">Source document</span>
+              <span id="sample-label">Synthetic sample</span>
+              <button class="text-button" id="edit" hidden>Edit text</button>
+              <button class="text-button" id="clear" hidden>Clear text</button>
+            </div>
+            <h2 id="source-title">Master Services Agreement</h2>
+            <p id="byline"></p>
+            <div id="editor" hidden>
+              <label for="paste">Paste plain text below. Redact sensitive details first.</label>
+              <textarea id="paste" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="counter error" placeholder="Try a line like 12 × 49 = 540, or paste your own draft here."></textarea>
+              <div class="editor-foot"><span id="counter"></span><span>Ctrl / ⌘ + Enter</span></div>
+              <p id="error" role="alert"></p>
+            </div>
+            <div id="source" aria-label="Numbered source lines" role="group"></div>
+          </section>
+          <section id="verdict" aria-labelledby="verdict-title">
+            <div class="verdict-heading">
+              <h2 id="verdict-title" tabindex="-1">Verdict sheet</h2>
+              <button id="print" class="outline" disabled><svg class="icon" aria-hidden="true"><use href="#printer"/></svg>Print sheet</button>
+            </div>
+            <div class="summary">
+              <span id="stamp" hidden></span>
+              <span id="count"></span>
+            </div>
+            <div id="findings"></div>
+            <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Runs on this device. No uploads or AI calls.</p>
+          </section>
+        </div>
+        <div id="status" class="sr-only" role="status" aria-atomic="true"></div>
+      </section>
+      <section id="pricing" aria-labelledby="plans-heading">
+        <div class="plans-heading">
+          <div><p class="eyebrow">Review tiers</p>
+          <h2 id="plans-heading">Choose your review.</h2></div>
+          <p>Check all four limits on this device. No upload or payment needed.</p>
+        </div>
+        <div class="plans" id="review-tiers"></div>
+        <div class="receipt-examples">
+          <span>Sample Paddle receipts · AUD</span>
+          <button class="text-button" data-tier="single" aria-haspopup="dialog">Single Audit <span id="single-price"></span></button>
+          <button class="text-button" data-tier="team" aria-haspopup="dialog">Team Desk <span id="team-price"></span></button>
+          <button class="text-button" data-tier="concierge" aria-haspopup="dialog">Concierge <span id="concierge-price"></span></button>
+        </div>
+      </section>
+    </main>
+    <footer><strong class="brand-name"></strong><p class="disclaimer"></p></footer>
+  </div>
+  <section id="print-sheet" aria-label="Broadsheet Verdict Sheet"></section>
+  <dialog id="how" aria-labelledby="how-title">
+    <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <p class="eyebrow">Field guide</p><h2 id="how-title">How it works</h2>
+    <ol>
+      <li>Choose a synthetic document for an instant audit. For your own text, redact personal details, paste and select <strong>Run audit</strong> or press Ctrl / ⌘ + Enter.</li>
+      <li>Open a finding or select a highlighted line to inspect the evidence. Flagged instructions stay inert. The sheet shows invisible controls as Unicode codes.</li>
+      <li>Choose <strong>Export feedback</strong> to save one finding as text. It can include figures but omits source quotes. Print the full verdict or choose Save as PDF in your print settings. The sheet includes all cited text. Clear pasted text when finished.</li>
+    </ol>
+    <dl class="legend">
+      <dt>Fact</dt><dd>Conflicting statements in the text</dd>
+      <dt>Maths</dt><dd>Arithmetic and gross margin checks</dd>
+      <dt>Logic</dt><dd>Risky exceptions or reviewer instructions</dd>
+      <dt>Hunch</dt><dd>Predictions that need stronger evidence</dd>
+    </dl>
+    <p class="note">The demo uses a small set of fixed rules for English text. It cannot certify a document or detect every hidden instruction.</p>
+  </dialog>
+  <dialog id="intake" aria-labelledby="intake-title">
+    <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <p class="eyebrow">Check review size</p>
+    <h2 id="intake-title"></h2>
+    <p>Enter every applicable count. Use zero where a unit doesn't apply.</p>
+    <div id="counts">
+      <label>Pages <input name="pages" type="number" min="0" value="0" required></label>
+      <label>Words <input name="words" type="number" min="0" value="0" required></label>
+      <label>Lines of code <input name="loc" type="number" min="0" value="0" required></label>
+      <label>Slides <input name="slides" type="number" min="0" value="0" required></label>
+    </div>
+    <p id="intake-result" role="status"></p>
+  </dialog>
+  <dialog id="order" aria-labelledby="order-title">
+    <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <p class="eyebrow">Paddle · Offline preview</p>
+    <h2 id="order-title"></h2>
+    <p id="order-note"></p>
+    <label id="quantity-label">Number of audits <input id="quantity" type="number" min="1" max="99" value="1" required></label>
+    <div id="order-lines" aria-live="polite"></div>
+    <p class="note">No order is placed and no information is sent. Confirm the final price and any applicable taxes at checkout before paying.</p>
+  </dialog>
+</body>
+</html>
