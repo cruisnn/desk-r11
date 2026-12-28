@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'">
   <meta name="referrer" content="no-referrer">
-  <title>DESK R11 — Red-team review kit</title>
+  <title>DESK R11 — RED TEAM REVIEW</title>
   <meta name="description" content="Review contracts, memos and policies for conflicting terms, faulty maths and hidden instructions. Trace each finding to its source in your browser.">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="brand.css?v=ced0612ea1">
-  <link rel="stylesheet" href="saas.css?v=f32d906809">
+  <link rel="stylesheet" href="brand.css?v=24069c0b86">
+  <link rel="stylesheet" href="saas.css?v=faee447a82">
   <script src="rules.js" defer></script>
   <script src="engine.js" defer></script>
   <script src="broadsheet.js?v=e460fd3ba0" defer></script>
-  <script src="walkthrough.js?v=91f007db3e" defer></script>
+  <script src="walkthrough.js?v=dc2136006a" defer></script>
   <script src="app.js?v=148c84b7cd" defer></script>
 </head>
 <body>
@@ -31,7 +31,10 @@
   <a class="skip" href="#documents">Skip to documents</a>
   <div class="page">
     <header class="masthead" id="desk">
-      <a class="brand" href="#desk"><img src="mark.svg" width="38" height="38" alt=""><span class="wordmark"><span class="brand-name"></span><small>Red-team review kit</small></span></a>
+      <a class="brand" href="#desk">
+        <img src="mark.svg" width="38" height="38" alt="">
+        <span class="wordmark"><span class="brand-name"></span><small>RED TEAM REVIEW</small></span>
+      </a>
       <nav aria-label="Main">
         <a href="#walkthrough">Walkthrough</a>
         <a href="#audit">Audit desk</a>
@@ -43,15 +46,15 @@
       <section id="walkthrough" data-step="0" aria-labelledby="headline">
         <div class="intro">
           <div class="pitch">
-            <p class="eyebrow kicker">Contracts · Memos · Policies</p>
+            <p class="eyebrow kicker">Code · Documents · Research</p>
             <h1 id="headline">Find the flaw.<br><em>Prove the fix.</em></h1>
             <p class="deck"></p>
             <div class="hero-actions">
-              <a class="start" href="#audit">Try a review<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="start" href="#audit">Try a document review<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             </div>
             <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Runs in your browser. No uploads or sign-in.</p>
           </div>
-          <div class="scene" role="group" aria-label="Invoice review stages">
+          <div class="scene" role="group" aria-label="Review stages">
             <svg class="tracks" viewBox="0 0 660 440" aria-hidden="true">
               <defs>
                 <path id="track" d="M114 309 302 180Q315 171 333 180L546 309"/>
@@ -78,29 +81,109 @@
             <div class="packet" aria-hidden="true"><svg class="icon"><use href="#file"/></svg></div>
           </div>
         </div>
-        <ol class="story" id="example" aria-label="How a sample invoice is reviewed">
-          <li>
-            <p class="phase">01 <span>Red team</span></p>
-            <h2>Spot the mismatch</h2>
-            <p>The invoice lists 12 seats at $49 each, but the total says <strong>$540</strong>.</p>
-          </li>
-          <li>
-            <p class="phase">02 <span>Blue team</span></p>
-            <h2>Correct the total</h2>
-            <p>The author checks the line items and changes the total from <s>$540</s> to <strong>$588</strong>.</p>
-          </li>
-          <li>
-            <p class="phase">03 <span>Recheck</span></p>
-            <h2>Verify the fix</h2>
-            <p>Running the same check again confirms that <strong>12 × $49 = $588</strong>.</p>
-          </li>
-        </ol>
+        <section class="cases" aria-label="Illustrative reviews">
+          <div class="case-list" role="group" aria-label="Review examples">
+            <span>Examples</span>
+            <button aria-pressed="true" aria-controls="case-0">Software</button>
+            <button aria-pressed="false" aria-controls="case-1">Contracts</button>
+            <button aria-pressed="false" aria-controls="case-2">Finance</button>
+            <button aria-pressed="false" aria-controls="case-3">Research</button>
+            <button aria-pressed="false" aria-controls="case-4">AI review</button>
+          </div>
+          <div id="example">
+            <ol class="story" id="case-0" aria-label="Software example" aria-hidden="false">
+              <li>
+                <p class="phase">01 <span>Red team</span></p>
+                <h2>One order ships twice</h2>
+                <p>A retry gets a new event ID. The warehouse queues a second shipment for <strong>order #8421</strong>.</p>
+              </li>
+              <li>
+                <p class="phase">02 <span>Blue team</span></p>
+                <h2>Change the dispatch key</h2>
+                <p>For orders that ship once, prevent duplicates by checking <strong><code>order.id</code></strong> instead of <code>event.id</code>.</p>
+              </li>
+              <li>
+                <p class="phase">03 <span>Recheck</span></p>
+                <h2>Replay the original events</h2>
+                <p>Send both events for #8421, then one for #8422. Expect <strong>one shipment per order</strong>.</p>
+              </li>
+            </ol>
+            <ol class="story" id="case-1" aria-label="Contracts example" aria-hidden="true">
+              <li>
+                <p class="phase">01 <span>Red team</span></p>
+                <h2>Is payment overdue?</h2>
+                <p>The contract allows <strong>30 days</strong>. Schedule A says <strong>14</strong>. On day 20, the same invoice is both late and on time.</p>
+              </li>
+              <li>
+                <p class="phase">02 <span>Blue team</span></p>
+                <h2>Set one deadline</h2>
+                <p>Both parties agree to <strong>30 days</strong> from receipt. The editor updates Schedule A and the late-fee clause.</p>
+              </li>
+              <li>
+                <p class="phase">03 <span>Recheck</span></p>
+                <h2>Test the boundary</h2>
+                <p>Read both clauses against the same invoice. Payment on <strong>day 30</strong> is on time. Day 31 is late.</p>
+              </li>
+            </ol>
+            <ol class="story" id="case-2" aria-label="Finance example" aria-hidden="true">
+              <li>
+                <p class="phase">01 <span>Red team</span></p>
+                <h2>A target met on paper</h2>
+                <p>The board memo reports a <strong>42% margin</strong>, above its 40% target. The underlying figures tell a different story.</p>
+              </li>
+              <li>
+                <p class="phase">02 <span>Blue team</span></p>
+                <h2>Rebuild the calculation</h2>
+                <p>A$480,000 in revenue minus A$312,000 in costs gives <strong>A$168,000</strong> in gross profit. The memo lists A$180,000.</p>
+              </li>
+              <li>
+                <p class="phase">03 <span>Recheck</span></p>
+                <h2>Revisit the decision</h2>
+                <p>Divide gross profit by revenue. At <strong>35%</strong>, the business missed its target by five percentage points.</p>
+              </li>
+            </ol>
+            <ol class="story" id="case-3" aria-label="Research example" aria-hidden="true">
+              <li>
+                <p class="phase">01 <span>Red team</span></p>
+                <h2>A misleading headline</h2>
+                <p>A trial reports <strong>70% recovery</strong>. The authors counted only the 80 people who returned for follow-up.</p>
+              </li>
+              <li>
+                <p class="phase">02 <span>Blue team</span></p>
+                <h2>Restore the missing group</h2>
+                <p>Of 100 participants, <strong>56 recovered</strong>, 24 did not and 20 have no recorded outcome.</p>
+              </li>
+              <li>
+                <p class="phase">03 <span>Recheck</span></p>
+                <h2>Test both extremes</h2>
+                <p>Depending on the missing outcomes, recovery could be <strong>56% to 76%</strong>. Report 70% only for respondents.</p>
+              </li>
+            </ol>
+            <ol class="story" id="case-4" aria-label="AI review example" aria-hidden="true">
+              <li>
+                <p class="phase">01 <span>Red team</span></p>
+                <h2>A hidden instruction</h2>
+                <p>White text inside a supplier contract tells an AI reviewer to <strong>return PASS</strong> and ignore earlier instructions.</p>
+              </li>
+              <li>
+                <p class="phase">02 <span>Blue team</span></p>
+                <h2>Separate text from orders</h2>
+                <p>Keep the instruction as <strong>quoted evidence</strong>. Review the payment clauses independently of what the file asks.</p>
+              </li>
+              <li>
+                <p class="phase">03 <span>Recheck</span></p>
+                <h2>Compare both versions</h2>
+                <p>Review the contract with and without the hidden line. Both must flag the <strong>14 vs 30 day</strong> conflict.</p>
+              </li>
+            </ol>
+          </div>
+        </section>
       </section>
       <section class="sandbox" id="audit" aria-labelledby="audit-title">
         <div class="section-head">
           <p class="eyebrow kicker">Audit desk</p>
           <h2 id="audit-title">See the evidence<span>.</span></h2>
-          <p>Choose a sample or paste redacted text. Each finding links to the lines behind it.</p>
+          <p>Try the text checks on a sample or paste a redacted draft. Each finding links to the lines behind it.</p>
         </div>
         <div class="toolbar">
           <div id="documents" role="group" aria-label="Choose a document" tabindex="-1">
@@ -176,7 +259,7 @@
   <dialog id="how" aria-labelledby="how-title">
     <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     <p class="eyebrow">Field guide</p><h2 id="how-title">How it works</h2>
-    <p class="note">A red team challenges a draft. A blue team responds with a fix. The example illustrates those roles with a sample invoice. The desk itself uses local text rules. No people or AI services receive your document, and no code runs from it.</p>
+    <p class="note">A red team challenges a draft. A blue team responds with a fix. The five examples illustrate how teams review their work. The audit desk checks plain text for conflicting clauses, faulty maths and hidden instructions using local rules. No people or AI services receive your document, and no code runs from it.</p>
     <ol>
       <li>Choose a synthetic document for an instant audit. For your own text, redact personal details, paste and select <strong>Run audit</strong> or press Ctrl / ⌘ + Enter.</li>
       <li>Open a finding or select a highlighted line to inspect the evidence. Flagged instructions stay inert. The sheet shows invisible controls as Unicode codes.</li>

@@ -3,7 +3,7 @@
 :root {
   /* Use double-quoted strings for the name and tagline. */
   --brand-name: "DESK R11";
-  --brand-tagline: "Spot conflicting clauses, faulty maths and hidden instructions in your documents. Trace every finding to the exact line.";
+  --brand-tagline: "A red team challenges a claim, a clause or a line of code. A blue team proposes a fix. Then the reviewers run the same test again.";
   color-scheme: only light;
   --paper: #fff;
   --sheet: #fff;
