@@ -210,12 +210,6 @@
       run(true, true);
     }
   });
-  id("theme").addEventListener("click", () => {
-    const dark = document.documentElement.classList.toggle("dark");
-    id("theme").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    id("theme").querySelector("use").setAttribute("href", dark ? "#sun" : "#moon");
-    id("theme").querySelector("span").textContent = dark ? "Light mode" : "Dark mode";
-  });
   id("method").addEventListener("click", () => id("how").showModal());
   document.querySelectorAll("dialog").forEach(dialog => {
     dialog.querySelector(".close").addEventListener("click", () => dialog.close());

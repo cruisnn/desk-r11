@@ -72,7 +72,7 @@ globalThis.Broadsheet = (() => {
     const sheet = node("article");
     sheet.append(
       node("div", "print-masthead", name),
-      node("h1", "", "Broadsheet Verdict Sheet"),
+      node("h1", "", "Review findings"),
       node("h2", "", title),
       node("p", "", byline),
       node("strong", "", report.verdict + " · " + count(report))

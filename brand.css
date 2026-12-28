@@ -1,52 +1,30 @@
-@font-face{font-family:Newsreader;src:url("fonts/newsreader.woff2") format("woff2");font-weight:200 800;font-display:swap}
-@font-face{font-family:Newsreader;src:url("fonts/newsreader-italic.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 @font-face{font-family:Inter;src:url("fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
 :root {
   /* Use double-quoted strings for the name and tagline. */
   --brand-name: "Review Desk";
-  --brand-tagline: "Catch hidden instructions, faulty maths and risky clauses. Trace every finding back to the source.";
-  color-scheme: light;
-  --paper: #f6f3ea;
-  --sheet: #fffcf5;
-  --ink: #202e32;
-  --secondary: #515c5c;
-  --muted: #656559;
-  --line: #c7c3b5;
-  --hairline: #dad6c9;
-  --brass: #896021;
-  --brass-wash: #f4e8c8;
-  --rust: #a43a26;
-  --rust-wash: #f8e3d9;
-  --green: #296052;
-  --green-wash: #e0ebe3;
-  --blue: #335879;
-  --blue-wash: #e2e9ef;
-  --mark: #f4e4af;
-  --red-mark: #f9d8cd;
-  --shadow: #4236171b;
-  --display: Newsreader, Georgia, serif;
+  --brand-tagline: "Spot conflicting clauses, faulty maths and hidden instructions in your documents. Trace every finding to the exact line.";
+  color-scheme: only light;
+  --paper: #fff;
+  --sheet: #fff;
+  --ink: #15171c;
+  --secondary: #484f5c;
+  --muted: #606878;
+  --line: #dbe0e7;
+  --hairline: #e9ecf1;
+  --brass: #85500c;
+  --brass-wash: #fff2d8;
+  --accent: #ed382c;
+  --rust: #bd281f;
+  --rust-wash: #fff0ed;
+  --green: #007752;
+  --green-wash: #e2f8ee;
+  --blue: #1858c9;
+  --blue-wash: #e9f2ff;
+  --mark: #ffedb8;
+  --red-mark: #ffe2dd;
+  --shadow: #1a315212;
+  --display: Inter, system-ui, sans-serif;
   --sans: Inter, system-ui, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
-.dark {
-  color-scheme: dark;
-  --paper: #182428;
-  --sheet: #203136;
-  --ink: #f8f1df;
-  --secondary: #d2d5cd;
-  --muted: #bec3b8;
-  --line: #57615f;
-  --hairline: #3f5052;
-  --brass: #e5bf7f;
-  --brass-wash: #473e2b;
-  --rust: #ff9b80;
-  --rust-wash: #4e3029;
-  --green: #a7d8c3;
-  --green-wash: #23453b;
-  --blue: #b6dafc;
-  --blue-wash: #294257;
-  --mark: #584b24;
-  --red-mark: #60382e;
-  --shadow: #080e1290;
 }
