@@ -53,7 +53,7 @@ globalThis.Broadsheet = (() => {
     summary.append(meta, node("span", "finding-title", item.title));
     details.append(summary, node("p", "explanation", item.detail));
     if (item.trap) {
-      details.append(node("span", "sanitized", "ZERO-TRUST SANITIZED"));
+      details.append(node("span", "sanitized", "Flagged text isolated"));
     }
     const jump = node("button", "jump", "See " + citation(item).toLowerCase());
     jump.addEventListener("click", showEvidence);
@@ -78,7 +78,7 @@ globalThis.Broadsheet = (() => {
       node("strong", "", report.verdict + " · " + count(report))
     );
     if (report.sanitized_count) {
-      sheet.append(node("p", "sanitized", "ZERO-TRUST SANITIZED · Flagged text kept as inert evidence."));
+      sheet.append(node("p", "sanitized", "Flagged text isolated · Quoted for review only."));
     }
     for (const item of report.findings) {
       const section = node("section");

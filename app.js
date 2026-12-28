@@ -6,7 +6,7 @@
   const id = key => document.getElementById(key);
   const brand = getComputedStyle(document.documentElement);
   const name = JSON.parse(brand.getPropertyValue("--brand-name"));
-  document.title = name + " — " + document.title;
+  document.title = name + " — " + document.querySelector(".wordmark small").textContent;
   document.querySelectorAll(".brand-name").forEach(el => { el.textContent = name; });
   document.querySelector(".deck").textContent = JSON.parse(brand.getPropertyValue("--brand-tagline"));
   const controls = Array.from(document.querySelectorAll("[data-sample]"));
@@ -241,10 +241,10 @@
   meter.addEventListener("input", updateIntake);
   for (const [tier, caps] of Object.entries(intake.tiers)) {
     const card = node("article");
-    const pages = node("p", "price", caps.pages);
-    pages.append(node("span", "", "pages max"));
-    const details = "Up to " + caps.words.toLocaleString("en-AU") + " words, " +
-      caps.loc.toLocaleString("en-AU") + " lines of code and " + caps.slides + " slides.";
+    const limits = node("dl", "limits");
+    for (const [label, amount] of [["Pages", caps.pages], ["Words", caps.words], ["Lines of code", caps.loc], ["Slides", caps.slides]]) {
+      limits.append(node("dt", "", label), node("dd", "", amount.toLocaleString("en-AU")));
+    }
     const button = node("button", "outline", "Check size");
     button.setAttribute("aria-label", "Check size for " + tier);
     button.setAttribute("aria-haspopup", "dialog");
@@ -254,7 +254,7 @@
       updateIntake();
       meter.showModal();
     });
-    card.append(node("h3", "", tier), pages, node("p", "", details), button);
+    card.append(node("h3", "", tier), limits, button);
     id("review-tiers").append(card);
   }
 
