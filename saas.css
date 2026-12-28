@@ -354,6 +354,72 @@ input {width:5rem;padding:.35rem}
 @media (prefers-reduced-motion:reduce) {
   *, *::before, *::after {transition:none !important;animation:none !important;scroll-behavior:auto !important}
 }
+/* Free two-period mix check */
+.mix-link {display:inline-flex;align-items:center;gap:.5rem;font-size:.93rem;font-weight:620;padding:.65rem .4rem;white-space:nowrap}
+.mix-link span {color:var(--rust);font-size:1.25rem}
+.mix-link:hover {color:var(--rust)}
+#mix {scroll-margin-top:1rem;padding:clamp(3rem,5vw,5rem) 0;border-top:1px solid var(--line)}
+.mix-nav,.mix-actions,#mix-ref,#mix-action {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.mix-nav {border-block:1px solid var(--line);padding:.8rem 0;gap:.5rem}
+.mix-nav button {border-radius:.62rem;padding:.65rem 1rem;min-height:44px}
+.mix-nav button:last-child {border:1px dashed var(--line);margin-left:auto}
+.mix-nav button:hover {background:#f3f5f8}
+.mix-nav [aria-pressed=true],.mix-nav [aria-pressed=true]:hover {background:var(--ink);color:white;border-color:transparent}
+.mix-results {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(1.6rem,4vw,4rem);margin-top:2rem;align-items:start}
+.mix-readout {border:1px solid var(--hairline);background:#f7f8fa;padding:clamp(1.3rem,2vw,2rem);border-radius:1.15rem}
+#mix-ref {color:var(--muted);font:.78rem var(--mono);overflow-wrap:anywhere}
+#mix-verdict {font-size:clamp(1.55rem,2.1vw,2rem);line-height:1.13;font-weight:690;margin-top:1rem}
+.mix-stats {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0 1rem;padding:1.2rem 0;border-block:1px solid var(--line);font-variant-numeric:tabular-nums}
+.mix-stats span {font-size:.86rem;font-weight:570;color:var(--secondary)}
+.mix-stats strong {display:block;font-size:clamp(1.45rem,2.15vw,2.05rem);letter-spacing:-.045em;line-height:1.15;margin:.38rem 0}
+#mix-delta {color:var(--blue)}
+.mix-stats small {font-size:.85rem;color:var(--secondary)}
+#mix-export {display:inline-flex;align-items:center;border-radius:.64rem;min-height:44px;font-size:.88rem;margin-top:1.35rem;padding-inline:1rem;gap:.85rem}
+#mix-export svg {transform:none}
+.mix-readout .note {margin-top:.6rem}
+.mix-evidence {min-width:0}
+#mix-source {font-weight:660;line-height:1.2}
+#mix-context,#mix-format {color:var(--secondary);font-size:.92rem;margin:.55rem 0 1.25rem}
+.mix-evidence table {width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.92rem}
+.mix-evidence :is(th,td) {text-align:right;vertical-align:top;overflow-wrap:anywhere;padding:.88rem 0;border-bottom:1px solid var(--line)}
+.mix-evidence th:first-child {text-align:left;width:29%}
+.mix-evidence thead th {font-size:.8rem;font-weight:570;color:var(--muted);border-top:1px solid var(--line)}
+.mix-evidence tbody th,.change {font-weight:630}
+.mix-evidence td small,.mix-evidence th small {display:block;color:var(--muted);margin-top:.1rem;font-weight:440}
+#mix-rows {unicode-bidi:isolate}
+#mix-action {margin-top:1.55rem}
+.advice {flex-basis:100%;line-height:1.55;font-size:.96rem}
+#mix-form {margin-top:1.6rem}
+#mix-form label {font-size:1.12rem;font-weight:630}
+#mix-input {font-family:var(--mono);white-space:pre;overflow:auto;tab-size:12}
+#mix-error:not(:empty) {font-size:.88rem;margin:.75rem 0;color:var(--rust)}
+.mix-actions {gap:.65rem 1.4rem}
+@media(max-width:960px) {
+  .mix-results {grid-template-columns:100%}
+  .mix-nav button {padding:.58rem .74rem}
+}
+@media(max-width:660px) {
+  .mix-nav {display:grid;grid-template-columns:1fr 1fr;gap:.32rem}
+  .mix-nav button {font-size:.82rem;padding:.5rem .25rem;border:1px solid var(--line)}
+  .mix-nav button:last-child {margin-left:0}
+  .mix-stats {gap:.8rem}
+  .mix-stats small {font-size:.73rem}
+  .mix-stats span {font-size:.76rem}
+  .mix-stats strong {font-size:1.3rem}
+  .mix-evidence table {font-size:.79rem}
+  .mix-evidence thead th {font-size:.73rem}
+  .mix-evidence th:first-child {width:27%}
+  .mix-readout {padding:1.1rem}
+  .mix-actions button.primary {width:100%}
+  .mix-actions {justify-content:space-between}
+}
+@media(max-width:410px) {
+  .mix-link {padding:.45rem .1rem;font-size:.82rem}
+  .hero-actions {gap:.65rem}
+  .mix-stats strong {font-size:1.14rem}
+  .mix-stats small {font-size:.7rem}
+}
+
 @page {size:A4;margin:15mm 17mm}
 @media print {
   :root {color-scheme:light;--ink:#141d21;--green:#224c40;--line:#999}

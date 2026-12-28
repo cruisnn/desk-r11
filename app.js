@@ -204,7 +204,7 @@
     id("paste").value = "";
     if (selected === "paste") edit();
   });
-  document.addEventListener("keydown", event => {
+  id("audit").addEventListener("keydown", event => {
     if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !document.querySelector("dialog[open]")) {
       event.preventDefault();
       run(true, true);
@@ -263,7 +263,7 @@
   function updateReceipt() {
     const tier = order.dataset.tier;
     const result = id("order-lines");
-    if (tier === "single" && !quantity.validity.valid) {
+    if (tier === "single" && (!quantity.validity.valid || !/^[0-9]+$/.test(quantity.value))) {
       result.textContent = "Enter a whole number of audits from 1 to 99.";
       return;
     }

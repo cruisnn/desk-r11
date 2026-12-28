@@ -9,12 +9,14 @@
   <meta name="description" content="Review contracts, memos and policies for conflicting terms, faulty maths and hidden instructions. Trace each finding to its source in your browser.">
   <link rel="icon" href="mark.svg">
   <link rel="stylesheet" href="brand.css?v=24069c0b86">
-  <link rel="stylesheet" href="saas.css?v=faee447a82">
-  <script src="rules.js" defer></script>
-  <script src="engine.js" defer></script>
+  <link rel="stylesheet" href="saas.css?v=3194b9f83a">
+  <script src="rules.js?v=f8cb015438" defer></script>
+  <script src="engine.js?v=d8c7f96766" defer></script>
   <script src="broadsheet.js?v=e460fd3ba0" defer></script>
   <script src="walkthrough.js?v=dc2136006a" defer></script>
-  <script src="app.js?v=148c84b7cd" defer></script>
+  <script src="mix.js?v=593aedd612" defer></script>
+  <script src="mix-ui.js?v=5dfb1cf051" defer></script>
+  <script src="app.js?v=a768311aee" defer></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -50,7 +52,8 @@
             <h1 id="headline">Find the flaw.<br><em>Prove the fix.</em></h1>
             <p class="deck"></p>
             <div class="hero-actions">
-              <a class="start" href="#audit">Try a document review<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a class="start" href="#audit">Review text<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+              <a href="#mix" class="mix-link">Free mix check <span aria-hidden="true">↓</span></a>
             </div>
             <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Runs in your browser. No uploads or sign-in.</p>
           </div>
@@ -216,7 +219,7 @@
             <h3 id="source-title">Master Services Agreement</h3>
             <p id="byline"></p>
             <div id="editor" hidden>
-              <label for="paste">Paste plain text below. Redact sensitive details first.</label>
+              <label for="paste">Paste redacted plain text only. No files or identifying details.</label>
               <textarea id="paste" rows="10" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="counter error" placeholder="Try a line like 12 × 49 = 540, or paste your own draft here."></textarea>
               <div class="editor-foot"><span id="counter"></span><span>Ctrl / ⌘ + Enter</span></div>
               <p id="error" role="alert"></p>
@@ -238,11 +241,59 @@
         </div>
         <div id="status" class="sr-only" role="status" aria-atomic="true"></div>
       </section>
+      <section id="mix" aria-labelledby="mix-title">
+        <div class="section-head">
+          <p class="eyebrow kicker">Free tool · Mix check</p>
+          <h2 id="mix-title">Did performance really change<span>?</span></h2>
+          <p>A headline rate can rise even when every group gets worse. Compare two periods with the same group mix, then take the evidence into your report.</p>
+        </div>
+        <div class="mix-nav" role="group" aria-label="Choose a mix check">
+          <button data-mix="trials" aria-pressed="true">Trial activation</button>
+          <button data-mix="support" aria-pressed="false">Support response</button>
+          <button data-mix="research" aria-pressed="false">Study retention</button>
+          <button data-mix="custom" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#pen"/></svg>Use my data</button>
+        </div>
+        <form id="mix-form" hidden>
+          <label for="mix-input">Paste 2–50 rows from a spreadsheet</label>
+          <p id="mix-format">Group, before successes, before total, after successes, after total. Use tabs or commas, whole counts and anonymous group names. Omit the header or use the template.</p>
+          <textarea id="mix-input" rows="4" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" aria-describedby="mix-format mix-error" placeholder="Self-serve,80,800,18,200&#10;Partners,80,200,304,800"></textarea>
+          <p id="mix-error" role="alert"></p>
+          <div class="mix-actions">
+            <button type="submit" class="primary">Compare rates<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" class="text-button" id="mix-clear">Clear data</button>
+            <a class="text-button" id="mix-template" download="desk-r11-mix-template.tsv">Download template</a>
+          </div>
+        </form>
+        <div id="mix-results" class="mix-results">
+          <section class="mix-readout" aria-labelledby="mix-verdict">
+            <div id="mix-ref"></div>
+            <h3 id="mix-verdict" tabindex="-1"></h3>
+            <div class="mix-stats">
+              <div><span>Overall change</span><strong id="mix-raw"></strong><small id="mix-overall"></small></div>
+              <div><span>Same mix as before</span><strong id="mix-delta"></strong><small id="mix-fixed"></small></div>
+            </div>
+            <p class="note">pp = percentage points. The second comparison uses each group’s original share of the total.</p>
+            <a class="start" id="mix-export" download="desk-r11-mix-check.txt">Download findings <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            <p class="note">Includes group names and counts. Check before sharing.</p>
+          </section>
+          <div class="mix-evidence">
+            <h3 id="mix-source"></h3>
+            <p id="mix-context"></p>
+            <table aria-label="Rates and counts by group">
+              <thead><tr><th scope="col">Group</th><th scope="col">Before</th><th scope="col">After</th><th scope="col">Change</th></tr></thead>
+              <tbody id="mix-rows"></tbody>
+            </table>
+            <p id="mix-action"></p>
+            <p class="note" id="mix-limit"></p>
+          </div>
+        </div>
+        <p class="sr-only" role="status" id="mix-status"></p>
+      </section>
       <section id="pricing" aria-labelledby="plans-heading">
         <div class="section-head">
           <p class="eyebrow kicker">Review tiers</p>
           <h2 id="plans-heading">Find the right fit<span>.</span></h2>
-          <p>Compare the limits for each tier. Check your document size without uploading a file or making a payment.</p>
+          <p>These are sample limits and prices. Check the size of a draft here. Paid orders and file uploads are not available.</p>
         </div>
         <div class="plans" id="review-tiers"></div>
         <div class="receipt-examples">
@@ -265,6 +316,7 @@
       <li>Open a finding or select a highlighted line to inspect the evidence. Flagged instructions stay inert. The sheet shows invisible controls as Unicode codes.</li>
       <li>Choose <strong>Export feedback</strong> to save one finding as text. It can include figures but omits source quotes. Print the full verdict or choose Save as PDF in your print settings. The sheet includes all cited text. Clear pasted text when finished.</li>
     </ol>
+    <p class="note">The free mix check compares group rates from spreadsheet counts. Use the same group definitions in both periods. The findings download includes your labels and counts.</p>
     <dl class="legend">
       <dt>Fact</dt><dd>Conflicting statements in the text</dd>
       <dt>Maths</dt><dd>Arithmetic and gross margin checks</dd>
@@ -293,7 +345,7 @@
     <p id="order-note"></p>
     <label id="quantity-label">Number of audits <input id="quantity" type="number" min="1" max="99" value="1" required></label>
     <div id="order-lines" aria-live="polite"></div>
-    <p class="note">No order is placed and no information is sent. Confirm the final price and any applicable taxes at checkout before paying.</p>
+    <p class="note">Sample receipt only. No checkout is connected and nothing is sent.</p>
   </dialog>
 </body>
 </html>
