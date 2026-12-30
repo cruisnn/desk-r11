@@ -1,9 +1,10 @@
 @font-face{font-family:Inter;src:url("fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
 
 :root {
-  /* Use double-quoted strings for the name and tagline. */
-  --brand-name: "DESK R11";
+  /* Use double-quoted strings for the name, tagline and optional HTTPS partner URL. */
+  --brand-name: "DESK 13";
   --brand-tagline: "A red team challenges a claim, a clause or a line of code. A blue team proposes a fix. Then the reviewers run the same test again.";
+  --partner-url: "";
   color-scheme: only light;
   --paper: #fff;
   --sheet: #fff;

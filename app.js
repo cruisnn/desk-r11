@@ -6,7 +6,6 @@
   const id = key => document.getElementById(key);
   const brand = getComputedStyle(document.documentElement);
   const name = JSON.parse(brand.getPropertyValue("--brand-name"));
-  document.title = name + " — " + document.querySelector(".wordmark small").textContent;
   document.querySelectorAll(".brand-name").forEach(el => { el.textContent = name; });
   document.querySelector(".deck").textContent = JSON.parse(brand.getPropertyValue("--brand-tagline"));
   const controls = Array.from(document.querySelectorAll("[data-sample]"));

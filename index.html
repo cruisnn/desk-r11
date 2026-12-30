@@ -5,18 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; require-trusted-types-for 'script'">
   <meta name="referrer" content="no-referrer">
-  <title>DESK R11 — RED TEAM REVIEW</title>
-  <meta name="description" content="Review contracts, memos and policies for conflicting terms, faulty maths and hidden instructions. Trace each finding to its source in your browser.">
+  <title>DESK 13 — RED TEAM REVIEW</title>
+  <meta name="description" content="AI guardrails and red-team tools. Review documents, design tool locks, check pasted skills and test for repeat mistakes in your browser.">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="brand.css?v=24069c0b86">
-  <link rel="stylesheet" href="saas.css?v=3194b9f83a">
+  <link rel="stylesheet" href="brand.css?v=f905db7c10">
+  <link rel="stylesheet" href="saas.css?v=bc83a14680">
+  <link rel="stylesheet" href="suite.css?v=966be141a9">
   <script src="rules.js?v=f8cb015438" defer></script>
   <script src="engine.js?v=d8c7f96766" defer></script>
   <script src="broadsheet.js?v=e460fd3ba0" defer></script>
   <script src="walkthrough.js?v=dc2136006a" defer></script>
   <script src="mix.js?v=593aedd612" defer></script>
   <script src="mix-ui.js?v=5dfb1cf051" defer></script>
-  <script src="app.js?v=a768311aee" defer></script>
+  <script src="map-rules.js?v=7e08397e66" defer></script>
+  <script src="map.js?v=6a67c2c443" defer></script>
+  <script src="map-ui.js?v=577082c65d" defer></script>
+  <script src="app.js?v=972b220738" defer></script>
+  <script src="guardrails.js?v=27e9bea182" defer></script>
+  <script src="suite.js?v=915e293d4e" defer></script>
 </head>
 <body>
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -28,32 +34,45 @@
     <symbol id="printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
     <symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 10h19M6 15h4"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.4 5 12.6 0 18-5-5.4-5-12.6 0-18Z"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
   </svg>
   <a class="skip" href="#documents">Skip to documents</a>
   <div class="page">
     <header class="masthead" id="desk">
-      <a class="brand" href="#desk">
+      <a class="brand" href="#review">
         <img src="mark.svg" width="38" height="38" alt="">
-        <span class="wordmark"><span class="brand-name"></span><small>RED TEAM REVIEW</small></span>
+        <span class="wordmark"><span class="brand-name"></span><small>AI GUARDRAILS &amp; RED TEAM</small></span>
       </a>
-      <nav aria-label="Main">
-        <a href="#walkthrough">Walkthrough</a>
-        <a href="#audit">Audit desk</a>
-        <a href="#pricing">Review tiers</a>
+      <nav id="suite" aria-label="Desk tools">
+        <a href="#review"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Review</a>
+        <a href="#fence"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Fence</a>
+        <a href="#scan"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Scan</a>
+        <a href="#fix"><svg class="icon" aria-hidden="true"><use href="#pen"/></svg>Fix</a>
       </nav>
-      <button id="method" aria-haspopup="dialog"><span aria-hidden="true">?</span> How it works</button>
+      <span class="local-mode">Runs locally</span>
     </header>
-    <main>
+    <main data-door="review" data-title="Red Team Review">
+      <div class="review-bar">
+        <nav aria-label="Review">
+          <a href="#walkthrough">Walkthrough</a>
+          <a href="#audit">Audit desk</a>
+          <a href="#map">System map</a>
+          <a href="#pricing">Review tiers</a>
+        </nav>
+        <button id="method" aria-haspopup="dialog"><span aria-hidden="true">?</span> How it works</button>
+      </div>
       <section id="walkthrough" data-step="0" aria-labelledby="headline">
         <div class="intro">
           <div class="pitch">
-            <p class="eyebrow kicker">Code · Documents · Research</p>
+            <p class="eyebrow kicker">Red Team Review · Rule 11</p>
             <h1 id="headline">Find the flaw.<br><em>Prove the fix.</em></h1>
             <p class="deck"></p>
             <div class="hero-actions">
               <a class="start" href="#audit">Review text<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
               <a href="#mix" class="mix-link">Free mix check <span aria-hidden="true">↓</span></a>
+              <a href="#map" class="mix-link">System map <span aria-hidden="true">↓</span></a>
             </div>
             <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Runs in your browser. No uploads or sign-in.</p>
           </div>
@@ -261,7 +280,7 @@
           <div class="mix-actions">
             <button type="submit" class="primary">Compare rates<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
             <button type="button" class="text-button" id="mix-clear">Clear data</button>
-            <a class="text-button" id="mix-template" download="desk-r11-mix-template.tsv">Download template</a>
+            <a class="text-button" id="mix-template" download="desk-13-mix-template.tsv">Download template</a>
           </div>
         </form>
         <div id="mix-results" class="mix-results">
@@ -273,7 +292,7 @@
               <div><span>Same mix as before</span><strong id="mix-delta"></strong><small id="mix-fixed"></small></div>
             </div>
             <p class="note">pp = percentage points. The second comparison uses each group’s original share of the total.</p>
-            <a class="start" id="mix-export" download="desk-r11-mix-check.txt">Download findings <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+            <a class="start" id="mix-export" download="desk-13-mix-check.txt">Download findings <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
             <p class="note">Includes group names and counts. Check before sharing.</p>
           </section>
           <div class="mix-evidence">
@@ -288,6 +307,80 @@
           </div>
         </div>
         <p class="sr-only" role="status" id="mix-status"></p>
+      </section>
+      <section id="map" aria-labelledby="map-heading">
+        <div class="section-head">
+          <p class="eyebrow kicker">Free tool · System map</p>
+          <h2 id="map-heading">Find what one failure breaks<span>.</span></h2>
+          <p>Choose a node, then simulate its failure to trace every downstream cascade and unverified live gap.</p>
+        </div>
+        <div class="toolbar">
+          <div id="map-presets" role="group" aria-label="Choose a system">
+            <button data-map="payments" aria-pressed="true">
+              <svg class="icon" aria-hidden="true"><use href="#card"/></svg>Payment pipeline
+            </button>
+            <button data-map="documents" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#file"/></svg>AI audit service
+            </button>
+            <button data-map="checkout" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>SaaS checkout
+            </button>
+            <button data-map="paste" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#pen"/></svg>Paste your own
+            </button>
+          </div>
+          <button class="primary" id="map-run">
+            <span>Simulate failure</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </button>
+        </div>
+        <noscript>The system map needs JavaScript enabled in your browser.</noscript>
+        <dl id="map-stats">
+          <div><dt>Affected nodes</dt><dd id="map-affected"></dd><dd id="map-affected-note"></dd></div>
+          <div><dt>Unverified live gaps</dt><dd id="map-gaps"></dd><dd>marked live, not verified</dd></div>
+          <div><dt>Structural SPOFs</dt><dd id="map-spofs"></dd><dd>single points of failure</dd></div>
+        </dl>
+        <div class="map-desk">
+          <div class="paper">
+            <div class="map-heading">
+              <h3 id="map-title" tabindex="-1"></h3>
+              <span id="map-kind">Synthetic sample</span>
+              <button class="text-button" id="map-edit" hidden>Edit text</button>
+              <button class="text-button" id="map-clear" hidden>Clear data</button>
+            </div>
+            <p id="map-brief"></p>
+            <div id="map-editor" hidden>
+              <label for="map-text">Write one link per line, or paste JSON. Leave out private names.</label>
+              <textarea id="map-text" rows="11" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" aria-describedby="map-size map-error" placeholder="Booking form -> Booking API : No new bookings"></textarea>
+              <div class="editor-foot"><span id="map-size"></span><span>Ctrl / ⌘ + Enter</span></div>
+              <p id="map-error" role="alert"></p>
+              <button id="map-example" class="outline">Try a booking system</button>
+            </div>
+            <div id="map-canvas" role="group" aria-label="Nodes from first to last"></div>
+            <ul id="map-legend">
+              <li class="hard">Hard link: breaks the next node</li>
+              <li class="soft">Soft link: degrades it</li>
+              <li><b>SPOF</b> breaks 40% or more of the others</li>
+            </ul>
+          </div>
+          <div id="map-panel">
+            <div id="map-node"></div>
+            <button id="map-toggle" class="outline"></button>
+          </div>
+        </div>
+        <div id="map-report">
+          <div class="map-report-top">
+            <h3 id="map-count"></h3>
+            <a id="map-download" class="outline" download="system-map-audit.md">Download audit (.md)</a>
+          </div>
+          <div id="map-findings"></div>
+          <button id="map-more" class="outline" hidden></button>
+          <div class="map-next">
+            <p>The map tests what you tell it. A review checks the contracts, code and documents behind it.</p>
+            <a class="outline" href="#pricing">Compare review tiers</a>
+          </div>
+        </div>
+        <p class="privacy"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg>Runs on this device. No uploads or AI calls.</p>
+        <div id="map-status" class="sr-only" role="status" aria-atomic="true"></div>
       </section>
       <section id="pricing" aria-labelledby="plans-heading">
         <div class="section-head">
@@ -304,8 +397,130 @@
         </div>
       </section>
     </main>
-    <footer><strong class="brand-name"></strong><p class="disclaimer"></p></footer>
+    <main class="tool" data-door="fence" data-title="AI Hard-Fence Kit" hidden>
+      <div class="tool-head">
+        <p class="eyebrow kicker">AI Hard-Fence Kit</p>
+        <h1>Set the limits<em>.</em></h1>
+        <p>Choose what your AI must leave alone. Get a rule sheet and a starter hook, then test the decisions with simulated requests.</p>
+      </div>
+      <div class="workbench">
+        <div class="controls">
+          <fieldset id="zones" tabindex="-1"><legend>What should stay off limits?</legend></fieldset>
+          <label for="paths">Custom files or folders <span>Optional</span></label>
+          <textarea id="paths" rows="2" maxlength="1000" placeholder="private/reports&#10;client-drafts" spellcheck="false" autocomplete="off"></textarea>
+          <p class="hint">Use example paths relative to a project, one per line. Never paste keys or private details.</p>
+        </div>
+        <div class="readout">
+          <h2>Golden rules</h2>
+          <p id="fence-error" role="status"></p>
+          <div id="kit">
+            <pre id="golden"></pre>
+            <details><summary>Starter hook and policy</summary><pre id="hook"></pre></details>
+            <div class="actions">
+              <button class="start" id="self-test">Run 60-second self-test</button>
+              <button class="text-button" id="save-rules">Save rules</button>
+            </div>
+            <div id="decisions" role="status"></div>
+          </div>
+          <p class="hint">Simulation only. This page cannot change permissions or install a hook.</p>
+        </div>
+      </div>
+      <section class="offers" aria-label="Fence options">
+        <div>
+          <p class="eyebrow">Self-serve</p>
+          <h2>Starter kit</h2>
+          <p>Save the Node.js hook and run <code>node desk-13-fence.cjs</code> to check sample decisions. Connect it before each tool runs.</p>
+          <details><summary>What the hook needs</summary>
+            <p>Your host must classify every action, resolve paths and stop blocked calls. A deferred call still needs permission. Keep raw shell access and other routes outside the agent's reach. Test the integration separately.</p>
+          </details>
+          <button class="text-button" id="save-hook">Download starter hook</button>
+        </div>
+        <div>
+          <p class="eyebrow">Custom setup</p>
+          <h2>Custom Lock-Down <span>A$50</span></h2>
+          <p>Tell me what to protect. I'll connect the checks to your tools and show you which requests they block.</p>
+          <button id="quote" class="text-button" aria-haspopup="dialog">Preview A$50 order</button>
+          <p class="hint">Sample order only. Checkout is offline.</p>
+        </div>
+      </section>
+    </main>
+    <main class="tool" data-door="scan" data-title="Link &amp; Skill Quarantine" hidden>
+      <div class="tool-head">
+        <p class="eyebrow kicker">Link &amp; Skill Quarantine</p>
+        <h1>Check before you run<em>.</em></h1>
+        <p>Paste a prompt, README, skill or code snippet. Scan looks for concealed text, fake instructions and risky commands. It never opens links or runs pasted code.</p>
+      </div>
+      <div class="workbench">
+        <div class="controls">
+          <label for="scan-input">Text to inspect</label>
+          <textarea id="scan-input" rows="10" placeholder="Paste redacted text here…" spellcheck="false" autocomplete="off"></textarea>
+          <p class="hint">Up to 12,000 characters and 300 lines. Remove private data first.</p>
+          <div class="actions">
+            <button class="start" id="scan-run">Scan text</button>
+            <button class="text-button" id="scan-example">Try example</button>
+            <button class="text-button" id="scan-clear">Clear</button>
+          </div>
+        </div>
+        <div class="readout">
+          <p class="eyebrow">Scan result</p>
+          <div id="scan-result" role="status"></div>
+          <p class="hint">SAFE means no listed pattern matched. A scan can miss threats or flag harmless examples. Check the source before you trust it.</p>
+        </div>
+      </div>
+    </main>
+    <main class="tool" data-door="fix" data-title="Repeat-Mistake Killer" hidden>
+      <div class="tool-head">
+        <p class="eyebrow kicker">Repeat-Mistake Killer</p>
+        <h1>Catch the next repeat<em>.</em></h1>
+        <p>Turn a recurring mistake into a rule and a check you can run on the next draft. Use redacted examples only.</p>
+      </div>
+      <div class="workbench">
+        <div class="controls">
+          <label for="mistake">What keeps happening?</label>
+          <textarea id="mistake" rows="3" maxlength="600" spellcheck="false" autocomplete="off" placeholder="The assistant promises delivery before approval."></textarea>
+          <label for="correction">What should happen instead?</label>
+          <input id="correction" maxlength="240" spellcheck="false" autocomplete="off" placeholder="Confirm approval before promising a date.">
+          <label for="phrase">Phrase that signals a repeat</label>
+          <input id="phrase" maxlength="120" spellcheck="false" autocomplete="off" placeholder="guaranteed delivery">
+          <div class="actions">
+            <button class="start" id="fix-run">Build check</button>
+            <button class="text-button" id="fix-example">Try example</button>
+            <button class="text-button" id="fix-clear">Clear</button>
+          </div>
+        </div>
+        <div class="readout">
+          <h2>Repeat check</h2>
+          <p id="fix-status" role="status">Your register entry, rule and checklist will appear here.</p>
+          <div id="fix-output" hidden>
+            <pre id="register"></pre>
+            <button class="text-button" id="save-check">Save check</button>
+            <label for="draft">Test a new draft</label>
+            <textarea id="draft" rows="3" maxlength="12000" spellcheck="false" autocomplete="off" placeholder="Paste a short draft here."></textarea>
+            <p id="draft-result" role="status"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <aside class="pairing" aria-labelledby="pair-title">
+      <h2 id="pair-title">Pairs with CStacK</h2>
+      <div>
+        <p>CStacK gives you free, open rules to take between AIs. Desk 13 runs checks in your browser and helps you add locks to your tools.</p>
+        <p data-pair="review">Use Claim Tags and Cold Read in CStacK. Review gives you a printable audit sheet with line references.</p>
+        <p data-pair="fence" hidden>A prompt alone cannot enforce a host permission. Wire in the starter hook yourself or preview my A$50 setup.</p>
+        <p data-pair="scan" hidden>Use Scrub Before You Send in CStacK. Scan checks the exact text you paste and flags matching lines.</p>
+        <p data-pair="fix" hidden>Take Fix Not Sorry with you in CStacK. Fix gives you a register entry and a phrase check you can run here.</p>
+      </div>
+    </aside>
+    <footer><div><strong class="brand-name"></strong><p class="hint">Named for 13 rules I use when working with AI.</p></div><p class="disclaimer"></p></footer>
   </div>
+  <dialog id="lock-order" aria-labelledby="lock-title">
+    <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <p class="eyebrow">Offline preview</p>
+    <h2 id="lock-title">Custom Lock-Down</h2>
+    <p>One setup and a demonstration of blocked requests.</p>
+    <p><strong>Sample total · A$50.00</strong></p>
+    <p class="note">No order placed. Nothing was sent or charged.</p>
+  </dialog>
   <section id="print-sheet" aria-label="Review findings"></section>
   <dialog id="how" aria-labelledby="how-title">
     <button class="close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
@@ -315,6 +530,7 @@
       <li>Choose a synthetic document for an instant audit. For your own text, redact personal details, paste and select <strong>Run audit</strong> or press Ctrl / ⌘ + Enter.</li>
       <li>Open a finding or select a highlighted line to inspect the evidence. Flagged instructions stay inert. The sheet shows invisible controls as Unicode codes.</li>
       <li>Choose <strong>Export feedback</strong> to save one finding as text. It can include figures but omits source quotes. Print the full verdict or choose Save as PDF in your print settings. The sheet includes all cited text. Clear pasted text when finished.</li>
+      <li>On the system map, choose a node and select <strong>Simulate failure</strong> to see every node that breaks. Paste your own with one <strong>A -&gt; B</strong> link per line.</li>
     </ol>
     <p class="note">The free mix check compares group rates from spreadsheet counts. Use the same group definitions in both periods. The findings download includes your labels and counts.</p>
     <dl class="legend">

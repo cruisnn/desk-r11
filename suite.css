@@ -1,0 +1,94 @@
+/* Shared tool switcher. Review keeps its own section links. */
+#suite {display:flex;gap:clamp(.5rem,2vw,2.25rem);align-self:stretch}
+#suite a {display:flex;align-items:center;justify-content:center;gap:.48rem;padding:0 .7rem;font-size:.96rem;font-weight:620;border-block:3px solid transparent}
+#suite [aria-current] {border-bottom-color:var(--accent);color:var(--rust)}
+.local-mode {display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--secondary)}
+.local-mode::before {content:"";background:var(--green);width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 4px var(--green-wash)}
+.review-bar {display:flex;align-items:center;justify-content:space-between}
+.review-bar a,.review-bar #method {font-size:.82rem;color:var(--secondary)}
+.review-bar a:hover,.review-bar #method:hover {color:var(--rust)}
+.hero-actions {flex-wrap:wrap}
+.hero-actions .start {white-space:nowrap}
+main h1:focus {outline:none}
+.tool {padding:clamp(2.4rem,5vw,5rem) 0}
+.tool-head {margin-bottom:2.25rem}
+.tool-head h1 {font-size:clamp(2.55rem,5vw,4.75rem);margin:1rem 0}
+.tool-head p:last-child {max-width:45rem;color:var(--secondary);font-size:1.08rem}
+.workbench,.offers,.pairing {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(1.6rem,5vw,5rem)}
+.workbench {align-items:start}
+.controls {padding-top:1.4rem;border-top:2px solid var(--ink)}
+.tool h2,.pairing h2 {font-size:1.55rem;font-weight:665;margin-bottom:.9rem;line-height:1.15}
+.tool label,.tool legend {font-weight:640;display:block}
+.tool label span {font-size:.83rem;font-weight:450;color:var(--muted)}
+.tool textarea,.tool input:not([type=checkbox]) {padding:.85rem;width:100%;border-radius:.6rem;margin:.55rem 0 1.1rem}
+.tool textarea {font:400 .92rem/1.55 var(--mono)}
+.tool input::placeholder,.tool textarea::placeholder {color:var(--muted);opacity:1}
+#zones {margin:0 0 1.6rem;min-width:0;padding:0;border:0}
+#zones legend {padding:0 0 .5rem;font-size:1.12rem}
+#zones label {display:flex;align-items:center;gap:.8rem;font-weight:510;padding:.85rem 0;border-bottom:1px solid var(--hairline);cursor:pointer}
+#zones label:hover {color:var(--rust)}
+#zones input {margin:0;width:1.15rem;height:1.15rem;accent-color:var(--ink)}
+.hint {font-size:.83rem;color:var(--secondary);line-height:1.55}
+.readout {background:#f5f7fa;border-radius:1.15rem;padding:clamp(1.2rem,2.7vw,2.6rem);overflow-wrap:anywhere}
+.readout pre {white-space:pre-wrap;overflow-wrap:anywhere;font:450 .89rem/1.65 var(--mono);margin:.8rem 0 1rem}
+#golden,#register {font:460 .97rem/1.75 var(--sans)}
+#hook,#scan-result pre {padding:1rem;background:var(--sheet);border:1px solid var(--line);max-height:19rem;overflow:auto;border-radius:.5rem}
+.tool details {margin-top:.95rem;border-top:1px solid var(--line);padding-top:.95rem}
+.tool summary {font-size:.91rem;font-weight:615}
+.actions {display:flex;align-items:center;gap:.65rem 1.25rem;flex-wrap:wrap;margin-top:1.35rem}
+.tool .start {min-height:48px;font-size:.91rem}
+.tool .text-button {font-size:.88rem;min-height:44px}
+.readout>.hint,#fix-output label {margin-top:1.3rem}
+#decisions h3 {font-size:1.1rem;margin-top:1.6rem}
+#decisions ul {padding:0;margin:1rem 0}
+#decisions li {display:flex;align-items:center;justify-content:space-between;gap:.8rem;border-top:1px solid var(--line);padding:.55rem 0;font:.81rem var(--mono)}
+.pass,.SAFE {color:var(--green)}
+.warn,.TRAP,#fence-error {color:var(--rust)}
+.SKETCHY {color:var(--brass)}
+#scan-result h2 {margin:1rem 0 .6rem;font-size:2rem}
+#scan-result .hint,.offers p + p {margin-top:.55rem}
+#scan-result {max-height:32rem;overflow:auto;padding:.35rem}
+.offers,.pairing {padding-top:2.2rem;border-top:1px solid var(--line);margin-top:3.3rem}
+.offers h2 {margin-top:.55rem}
+.offers h2 span {color:var(--rust);white-space:nowrap}
+.offers p:not(.eyebrow),.pairing p {font-size:.93rem;color:var(--secondary);max-width:60ch}
+.offers details p,.offers button {margin-top:.75rem}
+.pairing {grid-template-columns:minmax(0,1fr) minmax(0,2.3fr);margin:0;padding:2.4rem 0}
+.pairing p {max-width:78ch}
+.pairing p+p {margin-top:.55rem}
+.pair-link {display:inline-flex;align-items:center;margin-top:.75rem}
+footer .hint {max-width:17rem;margin-top:.4rem}
+@media(max-width:900px) {
+  #suite {gap:.3rem}
+  #suite a {font-size:.87rem;padding:0 .5rem}
+  .local-mode {display:none}
+}
+@media(max-width:800px) {
+  .workbench,.offers,.pairing {grid-template-columns:minmax(0,1fr)}
+  .pairing {gap:.15rem}
+  .tool-head p:last-child {font-size:1rem}
+}
+@media(max-width:660px) {
+  .masthead {flex-wrap:wrap;padding-top:.95rem}
+  .local-mode {display:flex;font-size:.74rem}
+  #suite {order:1;width:100%;justify-content:space-between;gap:0;margin-top:.6rem}
+  #suite a {padding:0 .2rem;min-height:48px;gap:.32rem;font-size:.85rem}
+  #suite .icon {width:1.04rem;height:1.04rem}
+  .review-bar {justify-content:flex-end}
+  .review-bar + #walkthrough .intro {padding-top:.6rem}
+  .hero-actions {display:grid;grid-template-columns:auto auto;gap:.4rem 1.5rem}
+  .hero-actions .start {grid-column:1/-1}
+  .tool .start {padding:0 .9rem}
+  .tool-head {margin-bottom:1.7rem}
+}
+@media(max-width:365px) {
+  #suite .icon {display:none}
+}
+@media print {
+  body:not([data-tool=review]) #print-sheet {display:none !important}
+  body:not([data-tool=review]) .page {display:block !important;width:100%}
+  .masthead,.controls,.offers,.actions,.pairing,footer,.tool button,#fix-output label,#draft {display:none !important}
+  .tool {padding:0}
+  .workbench {display:block}
+  #scan-result,#hook,#scan-result pre {max-height:none;overflow:visible}
+}
